@@ -1,0 +1,69 @@
+[package]
+name = "oauth-device-flows"
+version = "0.1.0"
+edition = "2021"
+authors = ["Eric Evans <ciresnave@gmail.com>"]
+description = "A specialized Rust library implementing OAuth 2.0 Device Authorization Grant (RFC 8628)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ciresnave/oauth-device-flows"
+documentation = "https://docs.rs/oauth-device-flows"
+readme = "README.md"
+keywords = ["oauth", "device-flow", "authentication", "oauth2", "async"]
+categories = ["authentication", "api-bindings", "web-programming"]
+
+[dependencies]
+# HTTP client for OAuth requests
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "1.0"
+
+# Time handling for token expiration
+time = { version = "0.3", features = ["serde", "formatting", "parsing"] }
+
+# URL manipulation
+url = { version = "2.0", features = ["serde"] }
+
+# Secure token handling
+secrecy = { version = "0.8", features = ["serde"] }
+
+# Base64 encoding/decoding
+base64 = "0.22"
+
+# Optional QR code generation
+qrcode = { version = "0.14", optional = true }
+
+# UUID for device codes
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+wiremock = "0.6"
+tempfile = "3.0"
+
+[features]
+default = ["qr-codes"]
+qr-codes = ["qrcode"]
+
+[[example]]
+name = "microsoft_device_flow"
+required-features = []
+
+[[example]]
+name = "github_device_flow" 
+required-features = []
+
+[[example]]
+name = "google_device_flow"
+required-features = []
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

@@ -1,0 +1,22 @@
+# Rust
+/target
+**/*.rs.bak
+*.pdb
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
